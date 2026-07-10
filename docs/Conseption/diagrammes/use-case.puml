@@ -1,0 +1,139 @@
+@startuml
+title Diagramme de cas d'utilisation - Projet AZA
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor Client
+actor Employe
+actor Livreur
+actor Admin
+
+rectangle "Application AZA" {
+
+    '=========================
+    ' Client
+    '=========================
+
+    usecase "Créer un compte" as UC1
+    usecase "Se connecter" as UC2
+    usecase "Modifier son profil" as UC3
+    usecase "Consulter les catégories" as UC4
+    usecase "Rechercher un produit" as UC5
+    usecase "Consulter un produit" as UC6
+    usecase "Ajouter au panier" as UC7
+    usecase "Modifier le panier" as UC8
+    usecase "Passer une commande" as UC9
+    usecase "Choisir\nLivraison ou Retrait" as UC10
+    usecase "Choisir une adresse" as UC11
+    usecase "Choisir un horaire de retrait" as UC12
+    usecase "Payer avec PayPal" as UC13
+    usecase "Suivre une commande" as UC14
+    usecase "Recevoir des notifications" as UC15
+    usecase "Donner une note" as UC16
+    usecase "Laisser un commentaire" as UC17
+
+    '=========================
+    ' Employé
+    '=========================
+
+    usecase "Consulter les commandes" as UC18
+    usecase "Changer le statut\nd'une commande" as UC19
+    usecase "Gérer le stock" as UC20
+    usecase "Gérer les ingrédients" as UC21
+    usecase "Rendre un produit\nindisponible" as UC22
+    usecase "Assigner un livreur" as UC23
+
+    '=========================
+    ' Livreur
+    '=========================
+
+    usecase "Voir les livraisons" as UC24
+    usecase "Accepter une livraison" as UC25
+    usecase "Changer le statut\nLivrée" as UC26
+    usecase "Changer sa disponibilité" as UC27
+
+    '=========================
+    ' Administrateur
+    '=========================
+
+    usecase "Gérer les utilisateurs" as UC28
+    usecase "Activer / Désactiver\nun utilisateur" as UC29
+    usecase "Gérer les catégories" as UC30
+    usecase "Gérer les produits" as UC31
+    usecase "Gérer les promotions" as UC32
+    usecase "Gérer les horaires\nd'ouverture" as UC33
+    usecase "Gérer les zones\nde livraison" as UC34
+    usecase "Définir le prix\nau kilomètre" as UC35
+    usecase "Définir la distance\nmaximale" as UC36
+    usecase "Consulter les statistiques" as UC37
+
+}
+
+'=========================
+' Client
+'=========================
+
+Client --> UC1
+Client --> UC2
+Client --> UC3
+Client --> UC4
+Client --> UC5
+Client --> UC6
+Client --> UC7
+Client --> UC8
+Client --> UC9
+Client --> UC14
+Client --> UC15
+Client --> UC16
+Client --> UC17
+
+'=========================
+' Employé
+'=========================
+
+Employe --> UC18
+Employe --> UC19
+Employe --> UC20
+Employe --> UC21
+Employe --> UC22
+Employe --> UC23
+
+'=========================
+' Livreur
+'=========================
+
+Livreur --> UC24
+Livreur --> UC25
+Livreur --> UC26
+Livreur --> UC27
+
+'=========================
+' Admin
+'=========================
+
+Admin --> UC28
+Admin --> UC29
+Admin --> UC30
+Admin --> UC31
+Admin --> UC32
+Admin --> UC33
+Admin --> UC34
+Admin --> UC35
+Admin --> UC36
+Admin --> UC37
+
+'=========================
+' INCLUDE
+'=========================
+
+UC9 .> UC10 : <<include>>
+UC9 .> UC13 : <<include>>
+
+UC10 .> UC11 : <<extend>>
+UC10 .> UC12 : <<extend>>
+
+UC19 .> UC15 : <<include>>
+UC26 .> UC15 : <<include>>
+
+@enduml
