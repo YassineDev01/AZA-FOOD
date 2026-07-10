@@ -1,0 +1,15 @@
+@startuml
+title Séquence - Connexion utilisateur
+
+actor Client
+participant "Application AZA" as App
+database "Base de données" as DB
+
+Client -> App : Saisir email + mot de passe
+App -> DB : Vérifier identifiants
+
+DB --> App : Utilisateur trouvé / valide
+
+App --> Client : Connexion réussie + session active
+
+@enduml

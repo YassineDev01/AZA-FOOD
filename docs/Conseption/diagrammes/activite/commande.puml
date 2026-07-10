@@ -1,0 +1,37 @@
+@startuml
+title Diagramme d'activité - Commande AZA
+
+start
+
+:Client se connecte;
+:Consulter les produits;
+:Ajouter au panier;
+
+if (Panier valide ?) then (oui)
+  :Valider la commande;
+
+  if (Type de commande ?) then (Livraison)
+    :Saisir adresse;
+    :Calculer distance (Google Maps);
+    :Ajouter frais livraison;
+  else (Retrait)
+    :Choisir horaire de retrait;
+  endif
+
+  :Paiement PayPal;
+
+  if (Paiement OK ?) then (oui)
+    :Créer commande;
+    :Créer order_items;
+    :Notifier client;
+    :Commande en attente de préparation;
+  else (non)
+    :Annuler processus;
+  endif
+
+else (non)
+  :Retour panier;
+endif
+
+stop
+@enduml

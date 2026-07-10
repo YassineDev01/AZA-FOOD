@@ -1,0 +1,18 @@
+@startuml
+title Séquence - Création de commande
+
+actor Client
+participant "Application AZA" as App
+database "Base de données" as DB
+
+Client -> App : Valider panier
+
+App -> DB : Créer commande (status = En attente)
+DB --> App : Commande créée
+
+App -> DB : Ajouter order_items
+DB --> App : OK
+
+App --> Client : Commande enregistrée
+
+@enduml

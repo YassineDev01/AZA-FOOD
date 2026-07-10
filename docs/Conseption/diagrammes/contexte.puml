@@ -1,0 +1,30 @@
+@startuml
+title Diagramme de contexte - Projet AZA
+
+left to right direction
+
+actor Client
+actor Employe
+actor Livreur
+actor Administrateur
+
+rectangle "Application AZA" {
+
+}
+
+rectangle "PayPal" as PayPal
+rectangle "Google Maps API" as Maps
+
+Client --> "Application AZA"
+
+Employe --> "Application AZA"
+
+Livreur --> "Application AZA"
+
+Administrateur --> "Application AZA"
+
+"Application AZA" --> PayPal
+
+"Application AZA" --> Maps
+
+@enduml

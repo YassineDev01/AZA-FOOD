@@ -1,0 +1,21 @@
+@startuml
+title Diagramme d'activité - Inscription
+
+start
+
+:Ouvrir formulaire;
+:Saisir email + mot de passe;
+
+:Vérifier email existant;
+
+if (Email disponible ?) then (oui)
+  :Créer utilisateur;
+  :Hasher mot de passe;
+  :Activer compte;
+  :Redirection login;
+else (non)
+  :Afficher erreur;
+endif
+
+stop
+@enduml

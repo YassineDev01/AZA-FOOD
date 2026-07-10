@@ -1,0 +1,20 @@
+@startuml
+title Séquence - Paiement PayPal
+
+actor Client
+participant "Application AZA" as App
+participant "PayPal" as PayPal
+database "Base de données" as DB
+
+Client -> App : Payer commande
+
+App -> PayPal : Demande de paiement
+
+PayPal --> App : Paiement accepté
+
+App -> DB : Mettre statut commande = Validée
+DB --> App : Mise à jour OK
+
+App --> Client : Paiement confirmé
+
+@enduml
