@@ -1,0 +1,18 @@
+@startuml
+title Séquence - Inscription utilisateur
+
+actor Client
+participant "Application AZA" as App
+database "Base de données" as DB
+
+Client -> App : Remplir formulaire d'inscription
+App -> DB : Vérifier si email existe
+
+DB --> App : Email disponible
+
+App -> DB : Créer utilisateur
+DB --> App : Utilisateur créé
+
+App --> Client : Confirmation d'inscription
+
+@enduml

@@ -1,0 +1,54 @@
+@startuml
+title Diagramme de déploiement - Projet AZA
+
+skinparam nodeStyle rectangle
+
+'========================
+' CLIENT
+'========================
+node "Navigateur Client" {
+    artifact "Interface Web\n(Twig + Tailwind)"
+}
+
+'========================
+' SERVEUR WEB
+'========================
+node "Serveur Web" {
+    node "Docker Container" {
+
+        node "Nginx" {
+            artifact "Reverse Proxy"
+        }
+
+        node "PHP 8.3" {
+            artifact "Symfony Application"
+        }
+    }
+}
+
+'========================
+' BASE DE DONNÉES
+'========================
+database "PostgreSQL" as DB
+
+'========================
+' SERVICES EXTERNES
+'========================
+cloud "PayPal API" as PayPal
+cloud "Google Maps API" as Maps
+cloud "Mercure (WebSocket)" as Mercure
+
+'========================
+' FLUX
+'========================
+
+"Navigateur Client" --> "Nginx" : HTTP/HTTPS
+"Nginx" --> "Symfony Application" : requêtes HTTP
+
+"Symfony Application" --> DB : SQL (Doctrine)
+
+"Symfony Application" --> PayPal : Paiement
+"Symfony Application" --> Maps : Calcul distance
+"Symfony Application" --> Mercure : Notifications temps réel
+
+@enduml

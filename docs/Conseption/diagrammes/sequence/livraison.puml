@@ -1,0 +1,24 @@
+@startuml
+title Séquence - Livraison commande
+
+actor Livreur
+participant "Application AZA" as App
+database "Base de données" as DB
+
+App -> DB : Récupérer commandes à livrer
+DB --> App : Liste des commandes
+
+App --> Livreur : Afficher livraison disponible
+
+Livreur -> App : Accepter livraison
+
+App -> DB : Assigner livreur à commande
+DB --> App : OK
+
+Livreur -> App : Marquer comme livrée
+App -> DB : statut = Livrée
+DB --> App : OK
+
+App --> Livreur : Confirmation livraison
+
+@enduml

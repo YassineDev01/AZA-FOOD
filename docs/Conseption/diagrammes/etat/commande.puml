@@ -1,0 +1,66 @@
+@startuml
+title Diagramme d'états - Commande AZA
+
+hide empty description
+
+[*] --> En_attente : Commande créée
+
+state En_attente
+state Validee
+state En_preparation
+state Prete
+state En_livraison
+state Livree
+state Retiree
+state Annulee
+
+'==============================
+' Déroulement normal
+'==============================
+
+En_attente --> Validee : Paiement validé
+
+Validee --> En_preparation : Employé prépare la commande
+
+En_preparation --> Prete : Commande prête
+
+'==============================
+' Livraison
+'==============================
+
+Prete --> En_livraison : Livreur assigné
+
+En_livraison --> Livree : Commande livrée
+
+Livree --> [*]
+
+'==============================
+' Retrait
+'==============================
+
+Prete --> Retiree : Client récupère sa commande
+
+Retiree --> [*]
+
+'==============================
+' Annulation (Employé ou Admin)
+'==============================
+
+En_attente --> Annulee : Employé annule
+
+Validee --> Annulee : Employé annule
+
+En_preparation --> Annulee : Employé annule
+
+Annulee --> [*]
+
+note right of Annulee
+Le client ne peut jamais
+annuler une commande.
+
+Seul un employé ou
+un administrateur peut
+l'annuler.
+end note
+
+@enduml

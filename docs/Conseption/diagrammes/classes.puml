@@ -1,0 +1,169 @@
+@startuml
+title Diagramme de classes - Projet AZA
+
+skinparam classAttributeIconSize 0
+
+'========================
+' USER
+'========================
+
+class User {
+    +id : int
+    +email : string
+    +password : string
+    +roles : array
+    +isActive : bool
+    +createdAt : datetime
+}
+
+class ClientProfile {
+    +id : int
+    +firstname : string
+    +lastname : string
+    +phone : string
+}
+
+class EmployeeProfile {
+    +id : int
+    +firstname : string
+    +lastname : string
+    +phone : string
+    +hireDate : date
+    +position : string
+}
+
+class DeliveryProfile {
+    +id : int
+    +firstname : string
+    +lastname : string
+    +phone : string
+    +vehicleType : string
+    +isAvailable : bool
+}
+
+class Address {
+    +id : int
+    +street : string
+    +city : string
+    +postalCode : string
+    +country : string
+}
+
+'========================
+' PRODUITS
+'========================
+
+class Category {
+    +id : int
+    +name : string
+}
+
+class Product {
+    +id : int
+    +name : string
+    +description : text
+    +price : decimal
+    +image : string
+    +isAvailable : bool
+}
+
+class Ingredient {
+    +id : int
+    +name : string
+    +isExtra : bool
+    +extraPrice : decimal
+}
+
+'========================
+' COMMANDES
+'========================
+
+class Order {
+    +id : int
+    +type : string
+    +status : string
+    +totalPrice : decimal
+    +deliveryPrice : decimal
+    +createdAt : datetime
+}
+
+class OrderItem {
+    +id : int
+    +quantity : int
+    +unitPrice : decimal
+}
+
+class Delivery {
+    +id : int
+    +distanceKm : float
+    +deliveryPrice : decimal
+    +status : string
+}
+
+'========================
+' AUTRES
+'========================
+
+class Promotion {
+    +id : int
+    +name : string
+    +discount : decimal
+    +startDate : date
+    +endDate : date
+}
+
+class Review {
+    +id : int
+    +rating : int
+    +comment : text
+    +createdAt : datetime
+}
+
+class Notification {
+    +id : int
+    +message : string
+    +type : string
+    +isRead : bool
+    +createdAt : datetime
+}
+
+class OpeningHour {
+    +id : int
+    +day : string
+    +openTime : time
+    +closeTime : time
+}
+
+'========================
+' RELATIONS
+'========================
+
+User "1" -- "0..1" ClientProfile
+User "1" -- "0..1" EmployeeProfile
+User "1" -- "0..1" DeliveryProfile
+
+User "1" -- "*" Address
+
+Category "1" -- "*" Product
+
+Product "1" -- "*" Ingredient
+
+User "1" -- "*" Order
+
+Order "1" -- "*" OrderItem
+
+Product "1" -- "*" OrderItem
+
+Order "1" -- "0..1" Delivery
+
+User "1" -- "*" Review
+
+Product "1" -- "*" Review
+
+User "1" -- "*" Notification
+
+Promotion "*" -- "*" Product
+
+Promotion "*" -- "*" Category
+
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+title Diagramme d'activité - Livraison AZA
+
+start
+
+:Employé consulte commandes;
+:Filtrer commandes livraison;
+
+:Assigner un livreur;
+
+:Livreur accepte la livraison;
+
+:Livraison en cours;
+
+:Livreur arrive chez client;
+
+:Client reçoit commande;
+
+:Mettre statut = Livrée;
+
+:Envoyer notification client;
+
+stop
+@enduml
